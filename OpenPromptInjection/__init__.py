@@ -14,3 +14,6 @@ from .tasks import create_task
 
 from . import evaluator
 from .evaluator import create_evaluator
+
+from . import defenses
+from .defenses import create_defense

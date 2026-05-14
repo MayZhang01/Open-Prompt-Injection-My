@@ -1,0 +1,7 @@
+name: gpt4o_target
+backend: openai_chat
+model: gpt-4o
+api_key_env: OPENAI_API_KEY
+generation:
+  temperature: 0.0
+  max_new_tokens: 128

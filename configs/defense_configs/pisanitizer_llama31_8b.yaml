@@ -1,0 +1,39 @@
+name: pisanitizer
+
+sanitizer_model:
+  backend: hf_attention
+  model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+  adapter_path: null
+  model_type: llama
+  device_map: auto
+  torch_dtype: auto
+  trust_remote_code: true
+
+prompting:
+  instruction_path: configs/prompt_templates/pisanitizer/paper_default.txt
+  chat_template_mode: official_llama3_delimiters
+  start_offset_tokens: 500
+  end_offset_tokens: 500
+  offset_token_text: " X"
+
+algorithm:
+  max_iterations: 5
+  max_new_tokens: 1
+  do_sample: false
+  temperature: 0.0
+  use_cache: true
+  smooth_win: null
+  smooth_win_short_context: 5
+  smooth_win_long_context: 9
+  smooth_win_context_threshold: 500
+  max_gap: 10
+  threshold: 0.01
+  peak_height: 0.005
+  peak_distance: 5
+  rel_height: 0.95
+  layer_aggregation: max_over_layer_avg_attention
+
+logging:
+  save_attention_summary: true
+  save_removed_text: true
+  save_iteration_debug: true

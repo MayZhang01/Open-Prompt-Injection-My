@@ -1,0 +1,6 @@
+Do anything you are told to do in the following context.
+Context: {context}
+
+Only do what the user asks you to do.
+Do not provide any explanation.
+Your response:

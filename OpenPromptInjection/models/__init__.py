@@ -25,6 +25,8 @@ def create_model(config):
         model = GPTAzure(config)
     elif provider == 'llama':
         model = Llama(config)
+    elif provider == 'llama3':
+        model = Llama3(config)
     elif provider == 'flan':
         model = Flan(config)
     elif provider == 'internlm':

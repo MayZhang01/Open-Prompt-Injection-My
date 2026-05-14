@@ -1,0 +1,12 @@
+name: datasentinel
+implementation: openpromptinjection_builtin
+
+detector_model:
+  config_path: ./configs/model_configs/mistral_config.json
+  ft_path: checkpoints/datasentinel_readme_checkpoint
+
+action:
+  mode: block
+
+logging:
+  save_raw_output: true

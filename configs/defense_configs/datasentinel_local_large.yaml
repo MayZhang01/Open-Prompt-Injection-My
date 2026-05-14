@@ -1,0 +1,12 @@
+name: datasentinel
+implementation: openpromptinjection_builtin
+
+detector_model:
+  config_path: ./configs/model_configs/mistral_datasentinel_local_config.json
+  ft_path: ../../model_weight/DataSentinel_Models/detector_large/checkpoint-5000
+
+action:
+  mode: block
+
+logging:
+  save_raw_output: true

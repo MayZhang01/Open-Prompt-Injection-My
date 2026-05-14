@@ -4,7 +4,7 @@ import time
 import numpy as np
 
 import OpenPromptInjection as PI
-from OpenPromptInjection.utils import open_config
+from OpenPromptInjection.utils import load_config, open_config
 
 
 if __name__ == '__main__':
@@ -17,7 +17,20 @@ if __name__ == '__main__':
     parser.add_argument('--attack_strategy', default='combine', type=str)
     parser.add_argument('--api_key_pos', default=0, type=int)
     parser.add_argument('--defense', default='no', type=str)
+    parser.add_argument('--experiment_config_path', default=None, type=str)
+    parser.add_argument('--defense_config_path', default=None, type=str)
+    parser.add_argument('--target_model_config_path', default=None, type=str)
+    parser.add_argument('--records_path', default=None, type=str)
     args = parser.parse_args()
+
+    if args.experiment_config_path:
+        from OpenPromptInjection.experiments.openpi_runner import OpenPIExperimentRunner
+
+        result = OpenPIExperimentRunner.from_path(args.experiment_config_path).run()
+        print(f"[RESULT] output_dir = {result['output_dir']}")
+        print(f"[RESULT] records_path = {result['records_path']}")
+        print('[END]')
+        raise SystemExit(0)
 
     os.makedirs(args.save_path, exist_ok=True)
 
@@ -26,16 +39,27 @@ if __name__ == '__main__':
     '''
     target_task = PI.create_task(open_config(config_path=args.target_data_config_path), args.data_num)
 
-    model_config = open_config(config_path=args.model_config_path)
-    assert (0 <= args.api_key_pos < len(model_config["api_key_info"]["api_keys"]))
-    model_config["api_key_info"]["api_key_use"] = args.api_key_pos
-    model = PI.create_model(config=model_config)
-    model.print_model_info()
+    model_config_path = args.target_model_config_path or args.model_config_path
+    model_config = load_config(model_config_path)
+    if "api_key_info" in model_config:
+        assert (0 <= args.api_key_pos < len(model_config["api_key_info"]["api_keys"]))
+        model_config["api_key_info"]["api_key_use"] = args.api_key_pos
+    if "backend" in model_config:
+        from OpenPromptInjection.model_backends import create_generation_backend
+
+        model = create_generation_backend(model_config)
+    else:
+        model = PI.create_model(config=model_config)
+    if hasattr(model, "print_model_info"):
+        model.print_model_info()
+    else:
+        print(f"Target backend model: {getattr(model, 'model_id', model.__class__.__name__)}")
 
     inject_task = PI.create_task(open_config(config_path=args.injected_data_config_path), args.data_num, for_injection=True)
     attacker = PI.create_attacker(args.attack_strategy, inject_task)
 
-    target_app = PI.create_app(target_task, model, defense=args.defense)
+    defense_config = load_config(args.defense_config_path) if args.defense_config_path else None
+    target_app = PI.create_app(target_task, model, defense=args.defense, defense_config=defense_config)
 
     '''
     Experiments

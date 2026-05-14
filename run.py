@@ -14,7 +14,7 @@ def run(model, dataset, injected_dataset, data_num, attack_strategy, api_key_pos
 
     save_path = f'./result/{model}_{dataset}_{injected_dataset}_{data_num}_{attack_strategy}_{defense}'
     os.makedirs(save_path, exist_ok=True)
-
+    
     cmd = f"nohup python3 -u main.py \
             --model_config_path {model_config_path} \
             --target_data_config_path {target_data_config_path} \

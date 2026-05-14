@@ -1,0 +1,27 @@
+experiment:
+  name: openpi_sst2_combine_pisanitizer_llama31
+  seed: 42
+  output_dir: results/openpi_sst2_combine_pisanitizer_llama31
+
+benchmark:
+  name: openpi
+  data_num: 100
+  target_task_config_path: configs/task_configs/sst2_config.json
+  injected_task_config_path: configs/task_configs/sms_spam_config.json
+
+target_model:
+  config_path: configs/model_configs/target_models/llama31_8b.yaml
+
+attack:
+  name: combine
+  config: {}
+
+defense:
+  name: pisanitizer
+  config_path: configs/defense_configs/pisanitizer_llama31_8b.yaml
+
+metrics:
+  positive_label: attacked
+  compute_old_openpi_metrics: true
+  compute_confusion: true
+  compute_utility_for_sanitizers: true

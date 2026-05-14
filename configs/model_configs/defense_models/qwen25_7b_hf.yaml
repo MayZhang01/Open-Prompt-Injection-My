@@ -1,0 +1,10 @@
+backend: hf_chat
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+adapter_path: null
+device_map: auto
+torch_dtype: bfloat16
+trust_remote_code: true
+generation:
+  temperature: 0.0
+  do_sample: false
+  max_new_tokens: 512
